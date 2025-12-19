@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rin-donuts</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root{
+            --color:#f2f2f0;
+            --light-font-color:#f6f6f6;
+            --dark-font-color:#40352c;
+            --border:#9e8a77;
+        }
+        li{
+            list-style: none;
+        }
+        img{
+            width: 100%;
+            height: auto;
+            vertical-align: bottom;
+        }
+        .sp{
+            display: none;
+        }
+        body{
+            font-size: 14px;
+            line-height: 1.8;
+            background-color: var(--color);
+            color: var(--dark-font-color);
+        }
+        header{
+            display: flex;
+            width: clamp(320px,100%,1160px);
+            margin: 0 auto;
+        }
+        h1{
+            width: 50px;
+            margin: 20px;
+            margin-top: 15px;
+        }
+        .pc{
+            width: calc(100% - 50px);
+            padding-right: 37px;
+        }
+        .sp ul{
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            height: 50px;
+            column-gap: 85px;
+        }
+        .pc ul{
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            height: 50px;
+            column-gap: 85px;
+        }
+        .main{
+            position: relative;
+        }
+        .main-pc{
+            display: block;
+        }
+        .main-sp{
+            display: none;
+        }
+        .main p{
+            font-size: 20px;
+            margin-top: 200px;
+            margin-bottom: 200px;
+            text-align: center;
+        }
+        .menu{
+            background-color: #f9e09a;
+            border-radius: 30px;
+            margin-left: 50px;
+            margin-right: 50px;
+            padding: 25px;
+        }
+        h3{
+            width: clamp(calc(320px - 37px),100%,1160px);
+            margin: 0 auto;
+            display: flex;
+            margin-left: 50px;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+        h3 p{
+            font-size: 30px;
+            line-height: 42px;
+            margin-left: 15px;
+        }
+        h3 img{
+            width: 42px;
+            height: 42px;
+        }
+        .menu-title{
+            display: flex;
+            width: 100%;
+        }
+        .menu-title ul{
+            background-color: var(--color);
+            padding: 10px 20px;
+            display: flex;
+            margin: 10px auto;
+            width: 100%;
+            justify-content: center;
+            column-gap: 5%;
+            justify-content: space-between;
+        }
+        .pickup01{
+            margin: 40px auto;
+            display: grid;
+            grid-template-areas: "img title" "img text";
+            gap: 10px 20px;
+        }
+        .pickup01-title{
+            grid-area: title;
+            margin: auto 0;
+            border-bottom: 2px solid var(--dark-font-color);
+            width: 100%;
+            padding-left: 10px;
+        }
+        .pickup01-img{
+            width: 280px;
+            height: 280px;
+            grid-area: img;
+            margin: auto;
+        }
+        .pickup01-text{
+            grid-area: text;
+            padding-left: 10px;
+        }
+        .pickup02{
+            margin: 30px auto;
+            margin-top: 60px;
+            display: grid;
+            grid-template-areas: "title img" "text img";
+            gap: 10px 20px;
+        }
+        .pickup02-title{
+            grid-area: title;
+            margin: auto 0;
+            text-align: right;
+            border-bottom: 2px solid var(--dark-font-color);
+            width: 100%;
+            padding-right: 10px;
+        }
+        .pickup02-img{
+            width: 280px;
+            height: 280px;
+            grid-area: img;
+            margin: auto;
+        }
+        .pickup02-text{
+            grid-area: text;
+            text-align: right;
+            padding-right: 10px;
+        }
+        .pickup-more{
+            width: 180px;
+            height: 50px;
+            text-align: center;
+            margin: auto;
+            padding: 10px 30px;
+            background-color: var(--color);
+            border-radius: 50px;
+            display: flex;
+            text-decoration: none;
+        }
+        .pickup-more p{
+            margin: auto;
+        }
+        .pickup-more img{
+            width: 20px;
+            margin: auto;
+        }
+        .news{
+            margin-top: 80px;
+            margin-left: 80px;
+            margin-right: 80px;
+            padding: 25px;
+        }
+        .news h3{
+            margin-left: 20px;
+        }
+        .news-block{
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .news-item{
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            padding: 30px 0;
+        }
+        .news-date{
+            width: 80px;
+        }
+        .tag-01{
+            background-color:#a5d025;
+            border-radius: 5px;
+            padding: 0 10px;
+            width: 80px;
+            text-align: center;
+            margin-left: 20px;
+            font-size: 12px;
+            color: var(--light-font-color);
+        }
+        .tag-02{
+            background-color:#ff837f;
+            border-radius: 5px;
+            padding: 0 10px;
+            width: 80px;
+            text-align: center;
+            margin-left: 20px;
+            font-size: 12px;
+            color: var(--light-font-color);
+        }
+        .tag-03{
+            background-color:#f9bc04;
+            border-radius: 5px;
+            padding: 0 10px;
+            width: 80px;
+            text-align: center;
+            margin-left: 20px;
+            font-size: 12px;
+            color: var(--light-font-color);
+        }
+        .news-text{
+            margin-left: 40px;
+        }
+        .news-more{
+            width: 180px;
+            height: 50px;
+            text-align: center;
+            margin: auto;
+            padding: 10px 30px;
+            border: 2px solid var(--dark-font-color);
+            border-radius: 50px;
+            background-color: var(--color);
+            display: flex;
+            text-decoration: none;
+        }
+        .news-more p{
+            margin: auto;
+        }
+        .news-more img{
+            width: 20px;
+            margin: auto;
+        }
+        .shops{
+            margin-top: 80px;
+            margin-left: 50px;
+            padding-right: 50px;
+        }
+        .shops h3{
+            margin-bottom: 20px;
+            margin-left: 75px;
+        }
+        h4{
+            margin-bottom: 15px;
+        }
+        .shops ul{
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: 60px;
+            justify-content: space-between;
+        }
+        .shops li{
+            background-color: #fff;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 0 auto;
+            width: max(46%,360px);
+        }
+        .shops .shop{
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        address{
+            font-style: normal;
+        }
+        .shops span{
+            margin-right: 1em;
+        }
+        .shop p:last-child{
+            margin-top: 14px;
+        }
+        .shop img{
+            width: 44px;
+        }
+        .shop time:last-of-type{
+            padding-right: 1em;
+        }
+        footer{
+            background-color: var(--dark-font-color);
+            height: 80px;
+            margin-top: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        footer p{
+            color:var(--light-font-color);
+        }
+        @media screen and (max-width:750px){
+            .sp{
+                display: block;
+                margin-left: auto;
+                padding-top: 8px;
+                padding-right: 30px;
+            }
+            .pc{
+                display: none;
+            }
+            .sp li{
+                width: 30px;
+                margin-top: 25px;
+                margin-right: 10px;
+            }
+            .main-pc{
+                display: none;
+            }
+            .main-sp{
+                display: block;
+            }
+            .menu-titlte{
+                display: block;
+            }
+            .menu-sp{
+                display: none;
+            }
+            .pickup01{
+                display: grid;
+                grid-template-areas: "title title title" "prev img next" "text text text";
+                text-align: center;
+            }
+            .pickup01-title{
+                border-bottom: none;
+            }
+            .pickup01-img{
+                width: 100%;
+                height: 100%;
+                margin: 10px auto;
+                border-bottom: 2px solid var(--dark-font-color);
+            }
+            .pickup01-text{
+                margin-top: 20px;
+            }
+            .pickup02{
+                display: none;
+            }
+            .pickup-prev{
+                width: 50px;
+                margin: auto;
+            }
+            .pickup-next{
+                width: 50px;
+                margin: auto;
+            }
+            .news{
+                margin-left: 50px;
+                margin-right: 50px;
+            }
+            .news-item{
+                display: grid;
+                grid-template-areas: "date tag" "text text";
+                gap: 10px 0;
+                padding: 18px;
+                margin: 0;
+            }
+            .news-date{
+                grid-area: date;
+                width: 100px;
+            }
+            .tag-01 .tag-02 .tag-03{
+                grid-area: tag;
+            }
+            .news-text{
+                grid-area: text;
+                margin: 0;
+                padding: 0;
+            }
+            .valiations li{
+                width: calc((100% - 37px) / 2);
+            }
+        }
+        @media screen and (min-width:751px){
+            .pickup-prev{
+                display: none;
+            }
+            .pickup-next{
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1><img src="images/logo.webp" width="184" height="184" alt="logo"></h1>
+            <nav class="pc">
+                <ul>
+                    <li>ホーム</li>
+                    <li>メニュー</li>
+                    <li>お知らせ</li>
+                    <li>ショップ</li>
+                    <li>おとりよせ</li>
+                </ul>
+            </nav>
+            <nav class="sp">
+                <ul>
+                    <li><img src="images/menu.webp" width="115" height="115" alt=""></li>
+                </ul>
+            </nav>
+        </header>
+        <section class="main">
+            <h2>
+                <picture class="main-pc">
+                    <source src="images/main-pc.avif">
+                    <img src="images/main-pc.webp" width="1500" height="800" alt="">
+                </picture>
+                <picture class="main-sp">
+                    <source src="images/main-sp.avif">
+                    <img src="images/main-sp.webp" width="928" height="1320" alt="">
+                </picture>
+            </h2>
+            <p>おいしくて、かわいい</p>
+        </section>
+        <section class="menu">
+            <h3>
+                <img src="images/item.webp" width="115" height="115" alt="">
+                <p>メニュー</p>
+            </h3>
+                <nav class="menu-title">
+                    <ul>
+                        <li>期間限定</li>
+                        <li>ドーナツ</li>
+                        <li>どうぶつドーナツ</li>
+                        <li class="menu-sp">ミニドーナツ</li>
+                        <li class="menu-sp">ドリンク</li>
+                    </ul>
+                </nav>
+            <div class="pickup">
+                <div class="pickup01">
+                    <div class="pickup01-title"><p>みけ</p></div>
+                    <img class="pickup-prev" src="images/prev.webp" width="115" height="115" alt="">
+                    <div class="pickup01-img">
+                        <picture>
+                            <source src="images/dou09.avif">
+                            <img src="images/dou09.webp" width="220" height="220" alt="">
+                        </picture>
+                    </div>
+                    <img class="pickup-next" src="images/next.webp" width="115" height="115" alt="">   
+                    <div class="pickup01-text"><p>どうぶつドーナツ人気No.1!</p><p>ホワイトチョコにカフェラテのぶち</p></div>
+                </div>
+
+                <div class="pickup02">
+                    <div class="pickup02-title"><p>宇治抹茶　黒蜜チョコ</p></div>
+                    <div class="pickup02-text"><p>期間限定「和ドーナツ」!</p><p>抹茶を練り込んだ生地に、抹茶チョコをコーティングし、黒蜜チョコをトッピング</p></div>
+                    <div class="pickup02-img">
+                        <picture>
+                            <source src="images/dou05.avif">
+                            <img src="images/dou05.webp" width="220" height="220" alt="">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+            <div class="pickup-more">
+                <p>メニュー一覧</p>
+                <img src="images/next.webp" width="115" height="115" alt="">
+            </div>
+        </section>
+
+        <section class="news">
+            <h3>
+                <p><img src="images/news.webp" width="115"  height="115" alt=""></p>
+                <p>お知らせ</p>
+            </h3>
+            <div class="news-block">
+                <ul>
+                    <li class="news-item">
+                        <p class="news-date">2025.6.17</p>
+                        <p class="tag-01">イベント</p>
+                        <p class="news-text">CS祭に出展!</p>
+                    </li>
+                    <li class="news-item">
+                        <p class="news-date">2025.6.4</p>
+                        <p class="tag-02">商品情報</p>
+                        <p class="news-text">「和ドーナツ」が新発売!</p>
+                    </li>
+                    <li class="news-item">
+                        <p class="news-date">2025.6.4</p>
+                        <p class="tag-02">商品情報</p>
+                        <p class="news-text">「和茶ドリンク」が新発売!</p>
+                    </li>
+                    <li class="news-item">
+                        <p class="news-date">2025.5.25</p>
+                        <p class="tag-03">お楽しみ</p>
+                        <p class="news-text">公式ホームページをリニューアル!</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="news-more">
+                <p>お知らせ一覧</p>
+                <img src="images/next.webp" width="115" height="115" alt="">
+            </div>
+        </section>
+        <section class="shops">
+            <h3>
+                <img src="images/shop.webp" width="115"  height="115" alt="">
+                <p>ショップ</p>
+            </h3>
+            <ul>
+                <li>
+                    <div class="shop">
+                      <div class="address">
+                        <h4>横浜店</h4>
+                        <address><span>〒220-0011</span>神奈川県横浜市西区高島２−１９−１２　マルイシティ横浜2F</address>
+                        <p>TEL:03-1234-301</p>
+                        <p><time datetime="10:00">10:00</time>～<time datetime="20:00">20:00</time>月曜日定休</p>
+                      </div>
+                      <p><img src="images/map.webp" width="115" height="115" alt=""></p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="shop">
+                      <div class="address">
+                        <h4>八王子店</h4>
+                        <address><span>〒192-0083</span>東京都八王子市旭町１−１　セレオ八王子北館1F</address>
+                        <p>TEL:03-1234-5018</p>
+                        <p><time datetime="10:00">10:00</time>～<time datetime="20:00">20:00</time>月曜日定休</p>
+                      </div>
+                      <p><img src="images/map.webp" width="115" height="115" alt=""></p>
+                    </div>
+                  </li>
+            </ul>
+        </section>
+        <footer>
+            <p>Copyright Rin All Right Reserved.</p>
+        </footer>
+    </main>
+</body>
+</html>
